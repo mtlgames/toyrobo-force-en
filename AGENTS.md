@@ -9,7 +9,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 $SKILL/scripts/emu.py build/toyrobo_force_en.gba --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 $SKILL/scripts/emu.py build/toyrobo_force_en.gba --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 2200 --shot-every 100 --sheet` (warp lands ~frame 1422; scenes: `tools/debug/scenes.gba.txt`; `--var REC=<record>` for any record, `--var WIN=1` wins every battle; never ask the user to play to a scene). All scenes + proof sheet: `python -X utf8 tools/debug/warp_all.py [ROM] [--only a,b] [--states]` -> `work/qa/warp_all/finals*.png`. Script/RAM notes: `docs/re/script.md`.
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Toyrobo Force (Japan).gba` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own MesenCE in `tools/mesen/` (release 2.2.1, https://github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Windows.zip; gitignored; BIOS `tools/mesen/Firmware/gba_bios.bin`, SHA-1 300c20df...; settings in `tools/emu-config/`). Savestates: `work/states/`.
